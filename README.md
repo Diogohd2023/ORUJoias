@@ -1,16 +1,85 @@
-# React + Vite
+# ORU — Bijuterias Artesanais
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site institucional e vitrine online da **ORU**, marca de bijuterias feitas à mão
+com significado. O projeto apresenta a história da marca, suas peças e canais
+de contato, com compra finalizada pelo WhatsApp.
 
-Currently, two official plugins are available:
+> **Status:** em desenvolvimento. A estrutura das páginas está pronta;
+> produtos, fotos e parte das funcionalidades ainda são provisórios.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Páginas
 
-## React Compiler
+- **Início** — apresentação da marca, peças em destaque, categorias,
+  diferenciais e Instagram
+- **Coleção** — catálogo com filtros por categoria e preço, busca e ordenação
+- **Sobre** — história e valores da ORU
+- **Contato** — canais de atendimento e formulário de mensagem
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades planejadas
 
-## Expanding the ESLint configuration
+- [x] Estrutura visual das páginas Home, Coleção, Sobre e Contato
+- [ ] Produtos cadastrados em banco de dados (Supabase)
+- [ ] Filtros, busca e ordenação da Coleção funcionando
+- [ ] Carrinho em gaveta lateral
+- [ ] Finalização da compra pelo WhatsApp
+- [ ] Login da administradora para cadastrar, editar e remover produtos
+- [ ] Fotos e dados reais dos produtos
+- [ ] Publicação com domínio próprio
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tecnologias
+
+- [React](https://react.dev/) + [Vite](https://vite.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Supabase](https://supabase.com/) — banco de dados PostgreSQL, autenticação
+  e armazenamento de fotos (em implementação)
+
+## Como rodar o projeto
+
+Pré-requisitos: [Node.js](https://nodejs.org/) instalado.
+
+```bash
+# Instalar as dependências
+npm install
+
+# Rodar em desenvolvimento
+npm run dev
+```
+
+O site abre em `http://localhost:5173`.
+
+```bash
+# Gerar a versão de produção
+npm run build
+
+# Pré-visualizar a versão de produção
+npm run preview
+```
+
+## Variáveis de ambiente
+
+Crie um arquivo `.env` na raiz do projeto (ele não deve ser enviado ao GitHub):
+
+```env
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+```
+
+Use apenas a chave pública `anon` do Supabase no front-end.
+A chave `service_role` nunca deve entrar no código do site.
+
+## Estrutura do projeto
+
+```text
+src/
+  pages/        # Home, Coleção, Sobre, Contato, Login e Admin
+  components/   # Header, Footer, card de produto, carrinho
+  lib/          # Conexão com o Supabase
+```
+
+## Contato
+
+- Instagram: [@oru.joias](https://instagram.com/oru.joias)
+
+---
+
+Projeto desenvolvido para a ORU. Todos os direitos reservados.
