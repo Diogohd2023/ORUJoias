@@ -4,6 +4,9 @@ import Footer from "../../Components/Footer";
 import fundoHero from '../../Images/oru-sobre-hero-fundo.png';
 import FotoHistoria from '../../Images/oru-historia-artesa.png';
 
+import { Feather, HeartHandshake, Sparkles } from "lucide-react";
+
+
 function About() {
 
     return (
@@ -23,7 +26,7 @@ function About() {
 
                     <h1 className="text-5xl font-serif">Sobre a ORU</h1>
                     <p className="text-center font-serif mt-2">
-                        Peças delicadadas, feitas para
+                        Peças delicadas, feitas para
                         <br />
                         acompanhar a sua história
                     </p>
@@ -34,28 +37,20 @@ function About() {
             <section className="bg-[#F7F1E8] px-6 py-10">
 
 
-                <div className="mx-auto grid max-w-6xl items-center md:grid-cols-2 gap-8">
+                <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
 
                     <img
                         src={FotoHistoria}
                         alt="Artesãs trabalhando em uma peça da ORU"
-                        className="aspect-[4/3] w-full rounded-xl object-cover max-w-[400px] mx-auto"
+                        className="aspect-[4/3] w-full rounded-xl object-cover max-w-md mx-auto"
                     />
 
-                    <div className="mt-15">
+                    <div>
 
-                        <h2 className="mb-2 font-serif text-3xl text-[#2F1A13]">Nossa história</h2>
+                        <h2 className=" font-serif text-3xl font-medium text-[#2F1A13]">Nossa história</h2>
 
-                        <p className="font-serif mt-2">
-                            A ORU nasceu do desejo de criar
-                            <br />
-                            acessórios delicados, com
-                            <br />
-                            cuidado em cada detalhe. Cada
-                            <br />
-                            peça é escolhida para acompanhar
-                            <br />
-                            momentos especiais e o dia a dia.
+                        <p className="mt-4 max-w-xl leading-relaxed text-[#3A2118]">
+                            A ORU nasceu do desejo de criar acessórios delicados, com cuidado em cada detalhe. Cada peça é escolhida para acompanhar momentos especiais e o dia a dia.
                         </p>
 
                     </div>
@@ -70,27 +65,39 @@ function About() {
 
                     <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
 
-                        <div className="rounded-xl bg-white/80 p-5 text-center">
+                        <div className="rounded-2xl border border-[#D8C5A3] bg-[#FFF9F0] p-8 text-center">
 
-                            <h3 className="font-serif text-lg text-[#2F1A13]">Delicadeza</h3>
+                            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#F3E7D3] text-[#A87400]">
+                                <Feather className="h-6 w-6" />
+                            </div>
 
-                            <p className="text-sm">Peças delicadas, com atenção a cada detalhe.</p>
-
-                        </div>
-
-                        <div className="rounded-xl bg-white/80 p-5 text-center">
-
-                            <h3 className="font-serif text-lg text-[#2F1A13]">Cuidado</h3>
-
-                            <p className="text-sm">Cada peça e escolhida com carinho.</p>
+                            <h3 className="font-serif text-lg font-medium text-[#2F1A13]">Delicadeza</h3>
+                            <p className="mt-2 text-sm leading-relaxed text-[#6B4634]">
+                                Peças delicadas, com atenção a cada detalhe.
+                            </p>
 
                         </div>
 
-                        <div className="rounde-xl bg-white/80 p-5 text-center">
+                        <div className="rounded-2xl border border-[#D8C5A3] bg-[#FFF9F0] p-8 text-center">
 
-                            <h3 className="font-serif text-lg text-[#2F1A13]">Autenticidade</h3>
+                            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#F3E7D3] text-[#A87400]">
+                                <HeartHandshake className="h-6 w-6" />
+                            </div>
 
-                            <p className="text-sm">Acessorios que expressam o seu estilo.</p>
+                            <h3 className="font-serif text-lg font-medium text-[#2F1A13]">Cuidado</h3>
+                            <p className="text-sm mt-2 leading-relaxed text-[#6B4634]">
+                                Cada peça é escolhida com carinho.</p>
+
+                        </div>
+
+                        <div className="rounded-2xl border border-[#D8C5A3] bg-[#FFF9F0] p-8 text-center">
+
+                            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#F3E7D3] text-[#A87400]">
+                                <Sparkles className="h-6 w-6 " />
+                            </div>
+
+                            <h3 className="font-serif text-lg font-medium text-[#2F1A13]">Autenticidade</h3>
+                            <p className="text-sm mt-2 leading-relaxed text-[#6B4634]">Acessórios que expressam o seu estilo.</p>
 
                         </div>
 
@@ -108,14 +115,14 @@ function About() {
 
                 <a
                     href="/colecao"
-                    className="mt-6 inline-block rounded-full bg-white px-8 py-3 text-[#2F1A13] hover:bg-[#F2EBE0]"
+                    className="mt-6 inline-block rounded-full bg-[#FFF9F0] px-8 py-3 text-[#2F1A13] hover:bg-[#F2EBE0] "
                 >
-                    Ver coleçao
+                    Ver coleção
                 </a>
             </section>
 
 
-            
+
             <Footer />
 
         </>

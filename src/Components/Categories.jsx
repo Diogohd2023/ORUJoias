@@ -1,11 +1,13 @@
 import anel from '../Images/anel.png';
 import brinco from '../Images/brinco.png';
 import colar from '../Images/colar.png';
+import pulseira from '../Images/pulseiras.webp';
 
 const categorias = [
-    { nome: "Anéis", imagem: anel, link: "/colecao?cat=aneis" },
-    { nome: "Brincos", imagem: brinco, link: "/colecao?cat=brincos" },
     { nome: "Colares", imagem: colar, link: "/colecao?cat=colares" },
+    { nome: "Brincos", imagem: brinco, link: "/colecao?cat=brincos" },
+    { nome: "Anéis", imagem: anel, link: "/colecao?cat=aneis" },
+    { nome: "Pulseiras", imagem: pulseira, link: "/colecao?cat=pulseiras" },
 ];
 
 import { Link } from 'react-router-dom';
@@ -30,7 +32,7 @@ function Categories() {
                     Categorias
                 </h2>
 
-                <div className='mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
+                <div className='mx-auto grid max-w-6xl grid-cols-2 gap-4 lg:grid-cols-4'>
 
                     {categorias.map((categoria) => (
                         <Link
@@ -47,7 +49,7 @@ function Categories() {
 
                             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2F1A13]/75 via-[#2F1A13]/20 to-transparent" />
 
-                            <p className="absolute bottom-5 left-5 z-10 right-0 text-white font-medium text-2xl">
+                            <p className="absolute bottom-5 left-5 z-10 text-xl font-medium text-white lg:text-2xl">
                                 {categoria.nome}
                             </p>
                         </Link>

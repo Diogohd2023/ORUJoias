@@ -17,7 +17,7 @@ function Contact() {
 
                 <div className="mx-auto gap-6 md:min-h-[180px] md:grid-cols-2 " >
 
-                    <h1 className="text-5xl text-[#A87400]">Fale com a gente</h1>
+                    <h1 className="font-serif text-4xl font-medium text-[#2F1A13]">Fale com a gente</h1>
 
                     <p className="mt-4 text-[#6B4634]">
                         Tem dúvidas sobre uma peça ou quer fazer uma encomenda?
@@ -36,7 +36,7 @@ function Contact() {
                             href="https://wa.me/5521969003147"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-3 flex items-center gap-3 rounded-xl border border-[#E8D9C8] bg-white p-4 text-left transition hover:shadow-md"
+                            className="mt-3 flex items-center gap-3 rounded-xl bg-[#F3E7D3] border border-[#D8C5A3] p-4 text-left transition hover:shadow-md"
                         >
                             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#E8D9C8] bg-[#F8F2E9] text-[#A87400]">
                                 <MessageCircle size={22} />
@@ -52,7 +52,7 @@ function Contact() {
                             href="https://www.instagram.com/oru.joias/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-3 flex items-center gap-3 rounded-xl border border-[#E8D9C8] bg-white p-4 text-left transition hover:shadow-md"
+                            className="mt-3 flex items-center gap-3 rounded-xl bg-[#FFF9F0] border border-[#D8C5A3] p-4 text-left transition hover:shadow-md"
                         >
                             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#E8D9C8] bg-[#F8F2E9] text-[#A87400]">
                                 <FaInstagram size={22} />
@@ -66,7 +66,7 @@ function Contact() {
 
                         <a
                             href=""
-                            className="mt-3 flex items-center gap-3 rounded-xl border border-[#E8D9C8] bg-white p-4 text-left transition hover:shadow-md"
+                            className="mt-3 flex items-center gap-3 rounded-xl bg-[#FFF9F0] border border-[#D8C5A3] p-4 text-left transition hover:shadow-md"
                         >
                             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#E8D9C8] bg-[#F8F2E9] text-[#A87400]">
                                 <Mail size={22} />
@@ -79,38 +79,38 @@ function Contact() {
                         </a>
                     </div>
 
-                    <form action="" className="rounded-md bg-white p-5 text-left">
+                    <form action="" className="rounded-md bg-[#FFF9F0] border border-[#D8C5A3] p-5 text-left">
 
                         <h2 className="mb-4 text-center font-serif text-2xl text-[#A87400]">Envie uma mensagem</h2>
 
                         {/* campos do formulário */}
 
-                        <label htmlFor="nome" className="mb-1 block text-sm font-semibold">Nome</label>
+                        <label htmlFor="nome" className="mb-1 block text-sm font-medium text-[#6B4634]">Nome</label>
 
                         <input
                             id="nome"
                             type="text"
-                            className="mb-3 block w-full rounded-md border border-[#D8C5A3] px-3 py-2"
+                            className="mb-3 block w-full rounded-md bg-[#FFF9F0] border border-[#D8C5A3] focus:border-[#A87400] focus:outline-none px-3 py-2"
                         />
 
-                        <label htmlFor="email" className="mb-1 block text-sm font-semibold">E-mail</label>
+                        <label htmlFor="email" className="mb-1 block text-sm font-medium text-[#6B4634]">E-mail</label>
 
                         <input
                             id="email"
                             type="email"
-                            className="mb-3 block w-full rounded-md border border-[#D8C5A3] px-3 py-2"
+                            className="mb-3 block w-full rounded-md bg-[#FFF9F0] border border-[#D8C5A3] focus:border-[#A87400] focus:outline-none px-3 py-2"
                         />
 
-                        <label htmlFor="Mensagem" className="mb-1 block text-sm font-semibold">Mensagem</label>
+                        <label htmlFor="Mensagem" className="mb-1 block text-sm font-medium text-[#6B4634]">Mensagem</label>
                         <textarea
                             id="mensagem"
                             rows="4"
-                            className="mb-3 block w-full rounded-md border border-[#D8C5A3] px-3 py-2"
+                            className="mb-3 block w-full rounded-md bg-[#FFF9F0] border border-[#D8C5A3] focus:border-[#A87400] focus:outline-none px-3 py-2"
                         />
 
                         <button
                             type="submit"
-                            className="w-fill rounded-md bg-[#A87400] px-4 py-2 text-white"
+                            className="w-fill rounded-md bg-[#A87400] px-4 py-2 text-white w-full py-3"
                         >
                             Enviar mensagem
                         </button>
@@ -130,9 +130,9 @@ function Contact() {
 
                 <a
                     href="/colecao"
-                    className="mt-6 inline-block rounded-full bg-white px-8 py-3 text-[#2F1A13] hover:bg-[#F2EBE0]"
+                    className="mt-6 inline-block rounded-full bg-[#FFF9F0] px-8 py-3 text-[#2F1A13] hover:bg-[#F2EBE0]"
                 >
-                    Ver coleçao
+                    Ver coleção
                 </a>
             </section>
 

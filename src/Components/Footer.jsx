@@ -9,7 +9,7 @@ function Footer() {
 
         <footer className="bg-[#2F1A13] text-[#B8A99A] border-t border-[#A87400]/40">
 
-            <div className=" grid grid-cols-1 gap-8 px-6 py-12 md:grid-cols-2 md:px-10 lg:grid-cols-[2fr_1fr_1fr_1.2fr] ">
+            <div className="mx-auto max-w-7xl grid grid-cols-1 gap-8 px-6 py-12 md:grid-cols-2 md:px-10 lg:grid-cols-[2fr_1fr_1fr_1.2fr] ">
 
                 <div className="flex flex-col items-start gap-3">
                     <a href="/" className="shrink-0">
@@ -18,7 +18,7 @@ function Footer() {
                             src={logo}
                             alt="ORU" />
                     </a>
-                    <p className="max-w-xs font-serif text-base leading-relaxed text-[#F2EBE0] gap-2">
+                    <p className="max-w-xs font-serif text-base leading-relaxed text-[#F2EBE0]">
                         O significado tem valor inestimável
                     </p>
 
@@ -33,7 +33,7 @@ function Footer() {
                             href='https://wa.me/5521969003147'
                             target='_blank'
                             rel='noopener noreferrer'
-                            aria-label=''
+                            aria-label='WhatsApp da ORU'
                             className='flex h-11 w-11 items-center justify-center rounded-full border border-[#6B4634]/60 text-[#B8A99A] transition hover:border-[#D4A72C] hover:text-[#F2D77A]'
                         >
                             <FaWhatsapp />
@@ -43,7 +43,7 @@ function Footer() {
                             href='https://www.instagram.com/oru.joias/'
                             target='_blank'
                             rel='noopener noreferrer'
-                            aria-label=''
+                            aria-label='Instagram da ORU'
                             className='flex h-11 w-11 items-center justify-center rounded-full border border-[#6B4634]/60 text-[#B8A99A] transition hover:border-[#D4A72C] hover:text-[#F2D77A]'
                         >
                             <FaInstagram />
@@ -59,9 +59,9 @@ function Footer() {
 
                     <ul className='mt-3 flex flex-col gap-3'>
                         <li><a href="/" className="hover:text-[#F2D77A]">Início</a></li>
-                        <li><a href="/" className="hover:text-[#F2D77A]">Coleção</a></li>
-                        <li><a href="/" className="hover:text-[#F2D77A]">Sobre nós</a></li>
-                        <li><a href="/" className="hover:text-[#F2D77A]">Contato</a></li>
+                        <li><a href="/colecao" className="hover:text-[#F2D77A]">Coleção</a></li>
+                        <li><a href="/sobre" className="hover:text-[#F2D77A]">Sobre nós</a></li>
+                        <li><a href="/contato" className="hover:text-[#F2D77A]">Contato</a></li>
                     </ul>
 
                 </div>
@@ -71,9 +71,10 @@ function Footer() {
                     <h3 className='text-[#D4A72C]'>CATEGORIAS </h3>
 
                     <ul className='mt-3 flex flex-col gap-3'>
-                        <li><a href="/" className="hover:text-[#F2D77A]">Anel</a></li>
-                        <li><a href="/" className="hover:text-[#F2D77A]">Brinco</a></li>
-                        <li><a href="/" className="hover:text-[#F2D77A]">Colar</a></li>
+                        <li><a href="/colecao?cat=colares" className="hover:text-[#F2D77A]">Colares</a></li>
+                        <li><a href="/colecao?cat=brincos" className="hover:text-[#F2D77A]">Brincos</a></li>
+                        <li><a href="/colecao?cat=aneis" className="hover:text-[#F2D77A]">Anéis</a></li>
+                        <li><a href="/colecao?cat=pulseiras" className="hover:text-[#F2D77A]">Pulseiras</a></li>
                     </ul>
 
                 </div>
@@ -105,15 +106,15 @@ function Footer() {
 
                     <p className='mt-3'>ATENDIMENTO</p>
 
-                    <p>Seg - Sex . 9h as 18h</p>
+                    <p>Seg a Sex, das 9h às 18h</p>
 
                 </div>
 
             </div>
 
-            <div className='border-t border-[#A87400]'>
+            <div className='border-t border-[#A87400]/30'>
 
-                <div className='flex flex-col gap-4 px-6 py-5 text-sm md:flex-row md:items-center md:justify-between md:px-10'>
+                <div className='mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10'>
 
                     <p>© 2026 ORU. Todos os direitos reservados.</p>
 

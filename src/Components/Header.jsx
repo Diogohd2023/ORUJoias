@@ -1,6 +1,8 @@
 import logo from '../Images/Logo.png';
-import { Search, Heart, ShoppingBag, User, Menu, X } from 'lucide-react';
+import { Search, Heart, ShoppingBag, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+
+import { Link } from 'react-router-dom';
 
 const links = [
   { label: 'Início', href: '/' },
@@ -13,7 +15,7 @@ const acoes = [
   { label: 'Buscar', Icon: Search },
   { label: 'Favoritos', Icon: Heart },
   { label: 'Sacola', Icon: ShoppingBag },
-  { label: 'Minha conta', Icon: User },
+
 ]
 
 function Header() {
@@ -25,7 +27,10 @@ function Header() {
     <>
       <header className="flex items-center justify-between bg-[#F7F1E8] px-6 py-4 md:px-10">
         <div className="flex items-center gap-3">
-          <a href="/" className="shrink-0">
+          <a
+            href="/"
+            className="shrink-0 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A87400]"
+          >
             <img className="h-14 w-auto object-contain md:h-12" src={logo} alt="ORU" />
           </a>
         </div>
@@ -54,6 +59,19 @@ function Header() {
               <Icon className="size-6" />
             </a>
           ))}
+
+          <Link
+            to="/login"
+            className="font-medium text-[#2F1A13] transition hover:text-[#A87400]"
+          >
+            Entrar
+          </Link>
+
+          <Link to="/cadastro"
+            className="rounded-full bg-[#A87400] px-5 py-2 font-medium text-white transition hover:bg-[#8A651F]"
+          >
+            Cadastrar
+          </Link>
         </div>
 
         <button
