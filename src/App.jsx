@@ -1,18 +1,21 @@
-import Home from "./Pages/Home"
-import Product from "./Pages/Product"
+import Home from "./Pages/Home";
+import Product from "./Pages/Product";
 
-import Header from "./Components/Header"
-import Hero from "./Components/Hero"
+import Header from "./Components/Header";
+import Hero from "./Components/Hero";
 
-import Collection from "./Pages/Coleção/Collection"
-import About from "./Pages/Sobre/About"
-import Contact from "./Pages/Contato/Contact"
+import Login from "./Pages/Login/Login";
+import Cadastro from "./Pages/Cadastro/Cadastro";
 
-import {CartProvider} from "./context/CartContext"
+import Collection from "./Pages/Coleção/Collection";
+import About from "./Pages/Sobre/About";
+import Contact from "./Pages/Contato/Contact";
 
-import { BrowserRouter} from 'react-router-dom'
-import { Routes } from 'react-router-dom'
-import { Route } from 'react-router-dom'
+import {CartProvider} from "./context/CartContext";
+
+import { BrowserRouter} from 'react-router-dom';
+import { Routes } from 'react-router-dom';
+import { Route } from 'react-router-dom';
 
 function App() {
 
@@ -27,6 +30,10 @@ function App() {
      <Routes>
 
     <Route path="/" element={<Home />} />
+
+    <Route path="/login" element={<Login />} />
+
+    <Route path="/cadastro" element={<Cadastro />} />
 
     <Route path="/produto/:id" element={<Product />} />
 
