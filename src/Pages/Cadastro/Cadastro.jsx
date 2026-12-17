@@ -2,12 +2,13 @@ import Header from "../../Components/Header";
 
 import { Sparkle, Eye, Mail, User } from "lucide-react";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 import imagem from "../../Images/oru-login-lateral.webp";
 import Footer from "../../Components/Footer";
 
+import { supabase } from "../../lib/supabase";
 
 function Cadastro() {
 
@@ -18,55 +19,75 @@ function Cadastro() {
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [mostrarConfirmarSenha, setMostrarConfirmarSenha] = useState(false);
 
-    const [erro, setErro] = useState("")
+    const [erro, setErro] = useState("");
+    const [sucesso, setSucesso] = useState("");
 
-function Cadastrar(e) {
+    const navigateCadastro = useNavigate();
 
-    e.preventDefault()
+    async function Cadastrar(e) {
 
-    
-    if( nome.trim().length === 0 || email.trim().length === 0 || senha.length === 0 || confirmarSenha.length === 0){
-        setErro("Preencha todos os campos!")
+        e.preventDefault()
 
-        return;
+        if (nome.trim().length === 0 || email.trim().length === 0 || senha.length === 0 || confirmarSenha.length === 0) {
+            setErro("Preencha todos os campos!")
+
+            return;
+        }
+
+        if (nome.trim().length < 2) {
+            setErro("Insira um nome válido com pelo menos 2 caracteres!");
+
+            return;
+        }
+
+        if (email.trim().length === 0 || !email.includes("@")) {
+            setErro("Digite um e-mail válido!");
+
+            return;
+        }
+
+        if (senha.length < 6) {
+            setErro("A senha deve ter pelo menos 6 caracteres!");
+
+            return;
+        }
+
+
+        if (senha !== confirmarSenha) {
+
+            setErro("As senhas não coincidem!");
+
+            return;
+        }
+
+
+        setErro("");
+
+        const { error } = await supabase.auth.signUp({
+            email: email.trim(),
+            password: senha,
+            
+            options: {
+                data: 
+                {
+                    nome: nome.trim()
+                }
+            }
+        });
+
+        if (error) {
+            setErro(error.message);
+
+            return;
+        }
+
+        setSucesso("Conta criada! Confirme pelo link que enviamos pro seu e-mail.");
+
+        setTimeout(() => {
+            navigateCadastro('/login');
+        }, 3000);
+
     }
-
-    if (nome.trim().length < 2){
-        setErro("Insira um nome válido com pelo menos 2 caracteres!");
-
-        return;
-    }
-
-    if (email.trim().length === 0 || !email.includes("@")){
-        setErro("Digite um e-mail válido!");
-
-        return;
-    }
-
-    if ( senha.length < 6) {
-        setErro("A senha deve ter pelo menos 6 caracteres!");
-
-        return;
-    }
-
-
-    if (senha !== confirmarSenha) {
-        
-        setErro("As senhas não coincidem!");
-
-        return;
-    }
-
-
-    setErro("");
-
-    console.log(nome);
-    console.log(email);
-    console.log(senha);
-
-
-   
-}
 
 
     return (
@@ -136,7 +157,7 @@ function Cadastrar(e) {
                                 value={senha}
                                 onChange={(e) => setSenha(e.target.value)}
                                 id="senha"
-                                type={mostrarSenha? 'text' : 'password'}
+                                type={mostrarSenha ? 'text' : 'password'}
                                 autoComplete="new-password"
                                 className="w-full rounded-xl border border-[#E5D5B8] bg-white py-3 pl-4 pr-11 outline-none focus:border-[#A87400] "
                             />
@@ -154,7 +175,7 @@ function Cadastrar(e) {
                                 value={confirmarSenha}
                                 onChange={(e) => setConfirmarSenha(e.target.value)}
                                 id="confirmar-senha"
-                                type={mostrarConfirmarSenha? 'text' : 'password'}
+                                type={mostrarConfirmarSenha ? 'text' : 'password'}
                                 autoComplete="new-password"
                                 className="w-full rounded-xl border border-[#E5D5B8] bg-white py-3 pl-4 pr-11 outline-none focus:border-[#A87400] "
                             />
@@ -165,6 +186,7 @@ function Cadastrar(e) {
                         </div>
 
                         {erro && <p className="text-red-600 text-sm mt-2 text-center">{erro}</p>}
+                        {sucesso && <p className="text-green-700 text-sm mt-2 text-center">{sucesso}</p>}
 
                         <button type="submit" className="w-full bg-gradient-to-r from-[#8A651F] via-[#C99700] to-[#8A651F] mt-5 text-white p-3 rounded-md transition hover:brightness-95">
                             Cadastrar
@@ -192,7 +214,7 @@ function Cadastrar(e) {
 
             </section>
 
-          <Footer />
+            <Footer />
 
         </>
     )

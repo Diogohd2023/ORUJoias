@@ -1,8 +1,13 @@
 import logo from '../Images/Logo.png';
-import { Search, Heart, ShoppingBag, Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { Search, Heart, ShoppingBag, Menu, X, User } from 'lucide-react';
+
+//useState -> Guarda um valor. Quando esse valor muda, a tela redesenha pra mostrar o novo.
+//useEffect -> Roda um código depois que a tela desenhou — e de novo quando algo que você listar no array final mudar. Array vazio = só na abertura.
+import { useState, useEffect } from 'react';
 
 import { Link } from 'react-router-dom';
+
+import { supabase } from '../lib/supabase';
 
 const links = [
   { label: 'Início', href: '/' },
@@ -22,6 +27,31 @@ function Header() {
   const [menuAberto, setMenuAberto] = useState(false)
 
   const toggleMenu = () => setMenuAberto(!menuAberto)
+
+  const [usuario, setUsuario] = useState(null);
+
+    useEffect(() => {
+
+      async function verificarSessao() {
+
+        const { data } = await supabase.auth.getSession(); // getSession() pergunta ao Supabase: “tem alguém logado nesse navegador?”
+        setUsuario(data.session?.user ?? null) //A resposta vem em data.session — se tiver login, dentro dela tem o user; se não tiver, session é null.
+      }
+
+      // O ?. significa “se existir, pega; se não, não quebra”. 
+      // O ?? null garante que o estado fica null quando não há ninguém.
+
+      verificarSessao();
+
+    }, []) //O array vazio no fim significa “roda uma vez, quando a tela abre”.
+
+
+  async function Sair() {
+
+    await supabase.auth.signOut();
+
+    setUsuario(null);
+  }
 
   return (
     <>
@@ -60,18 +90,48 @@ function Header() {
             </a>
           ))}
 
-          <Link
-            to="/login"
-            className="font-medium text-[#2F1A13] transition hover:text-[#A87400]"
-          >
-            Entrar
-          </Link>
+          {/* Header para usuario logado e deslogado */}
+          {usuario ? (
 
-          <Link to="/cadastro"
-            className="rounded-full bg-[#A87400] px-5 py-2 font-medium text-white transition hover:bg-[#8A651F]"
-          >
-            Cadastrar
-          </Link>
+            <>
+            <div className='flex items-center gap-3 bg-[#2F1A13] border-[#E5D5B8] rounded-full px-3 py-1'>
+               
+              {/*h-7 w-7 + rounded-full = círculo*/}
+              {/*flex items-center justify-center = letra no centro*/}
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#A87400] text-sm font-medium text-white">
+                {(usuario.user_metadata.nome ?? usuario.email)[0].toUpperCase()} {/*[0] pega a primeira letra, toUpperCase() deixa maiúscula*/}
+              </div>
+
+              <p className="text-sm text-white">{usuario.user_metadata.nome ?? usuario.email} </p>
+
+              <span className="h-4 w-px bg-white/30"></span>
+
+              <button onClick={Sair} className='font-medium text-white transition hover:text-[#C99700]'>
+                Sair
+              </button>
+
+            </div>
+
+          </>
+
+          ) : (
+
+            <>
+              <Link
+                to="/login"
+                className="font-medium text-[#2F1A13] transition hover:text-[#A87400]"
+              >
+                Entrar
+              </Link>
+
+              <Link to="/cadastro"
+                className="rounded-full bg-[#A87400] px-5 py-2 font-medium text-white transition hover:bg-[#8A651F]"
+              >
+                Cadastrar
+              </Link>
+            </>
+          )}
+
         </div>
 
         <button
@@ -82,7 +142,7 @@ function Header() {
         >
           {menuAberto ? <X /> : <Menu />}
         </button>
-      </header>
+      </header >
 
       {menuAberto && (
         <nav className="bg-[#F7F1E8] p-6 md:hidden">
@@ -100,7 +160,8 @@ function Header() {
             ))}
           </ul>
         </nav>
-      )}
+      )
+      }
     </>
   )
 }
