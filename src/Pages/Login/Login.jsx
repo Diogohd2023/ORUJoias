@@ -5,8 +5,12 @@ import imagem from '../../Images/oru-login-lateral.webp'
 
 import { Mail, Eye, Sparkle } from "lucide-react";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+
+import { supabase } from "../../lib/supabase";
+
+
 
 function Login() {
 
@@ -14,19 +18,20 @@ function Login() {
     const [senha, setSenha] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [erro, setErro] = useState("");
-    
 
-    function enviarFormulario (e) {
+    const navigateLogin = useNavigate();
+
+    async function enviarFormulario(e) {
 
         e.preventDefault()
 
-        if (email.trim().length === 0 || senha.length === 0){
+        if (email.trim().length === 0 || senha.length === 0) {
             setErro("Preencha os campos!")
 
             return;
         }
 
-        if (!email.includes("@")){
+        if (!email.includes("@")) {
             setErro("Digite um e-mail válido!");
 
             return
@@ -35,8 +40,22 @@ function Login() {
         setErro("");
 
 
+        const { error } = await supabase.auth.signInWithPassword({
+            email: email.trim(),
+            password: senha
+        });
+
+        if (error) {
+            setErro(error.message);
+
+            return;
+        }
+
         console.log(email);
         console.log(senha);
+        console.log("Logado com sucesso!");
+
+        navigateLogin("/");
     }
 
 
@@ -90,11 +109,11 @@ function Login() {
                                 value={senha}
                                 onChange={(e) => setSenha(e.target.value)}
                                 id="senha"
-                                type={mostrarSenha? 'text' : 'password'}
+                                type={mostrarSenha ? 'text' : 'password'}
                                 autoComplete="current-password"
                                 className="w-full rounded-xl border border-[#E5D5B8] bg-white py-3 pl-4 pr-11 outline-none focus:border-[#A87400] "
                             />
-                            <button onClick={() => setMostrarSenha(!mostrarSenha)}  type="button" aria-label="Mostrar senha" className="absolute right-4 top-1/2 -translate-y-1/2">
+                            <button onClick={() => setMostrarSenha(!mostrarSenha)} type="button" aria-label="Mostrar senha" className="absolute right-4 top-1/2 -translate-y-1/2">
                                 <Eye className="h-5 w-5 text-[#A87400] cursor-pointer" />
                             </button>
 
