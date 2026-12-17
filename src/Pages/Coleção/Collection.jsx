@@ -19,10 +19,57 @@ import ColarCoração from '../../Images/oru-colar-pingente-coracao.png';
 import BrincoGota from '../../Images/oru-brincos-dourados-perola.png';
 
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 import { FaChevronCircleRight, FaGem, FaStar, FaRing } from "react-icons/fa";
 
+import { supabase } from "../../lib/supabase";
+
+const nomesCategoria = {
+    colares: "Colares",
+    brincos: "Brincos",
+    aneis: "Anéis",
+    pulseiras: "Pulseiras",
+};
+
 function Collection() {
+
+    //Estado de lista de produtos começando vazia
+    const [produtos, setProdutos] = useState([]);
+
+    const [categoria, setCategoria] = useState('todos');
+
+    //Produtos filtrados começaram na categoria 'todos'. 
+    const produtosFiltrados = categoria === "todos"
+        ? produtos //Se categoria 'todos' for escolhida, mostra todos os produtos (produtos).
+        : produtos.filter((produto) => produto.category === categoria); // Senão mostra apenas o produto da categoria escolhida.
+
+    //Assim que renderizar
+    useEffect(() => {
+
+        //Função para buscar os produtos 
+        async function buscarProdutos() {
+
+            //Se der certo: data vem com a lista de produtos e error vem null.
+            //Se der errado: data vem null e error vem com o problema.
+            const { data, error } = await supabase.from("products").select("*"); //Pega da tabela 'products' todos '*' os produtos
+
+            if (error) {
+                console.log(error);
+
+                return;
+            }
+            else {
+                setProdutos(data);
+            }
+
+
+        }
+
+        buscarProdutos();
+
+    }, [])
+
 
     return (
 
@@ -60,7 +107,7 @@ function Collection() {
             </section >
 
             <section className="bg-[#F7F1E8] px-6 py-10">
-        
+
                 <h2 className="text-center font-serif text-3xl font-medium text-[#2F1A13]">Explore por categoria</h2>
 
                 <ul className="mx-auto mt-4 grid max-w-5xl grid-cols-2 gap-3 lg:grid-cols-4">
@@ -95,7 +142,7 @@ function Collection() {
 
                             <div className="flex w-full items-center justify-between px-4 py-3">
                                 <p className="min-w-0 flex-1 text-center leading-tight text-[#2F1A13]">Anéis</p>
-                                 <span className="text-[#A87400]">→</span>
+                                <span className="text-[#A87400]">→</span>
                             </div>
 
 
@@ -103,15 +150,15 @@ function Collection() {
                     </li>
 
                     <li>
-                      <Link to="/colecao?cat=pulseiras" className="flex flex-col items-center bg-[#F7F1E8] rounded-xl overflow-hidden border border-[#D8C5A3]" >
-                          <img src={Pulseiras} alt="Pulseiras ORU" className="w-full object-cover aspect-video" />
+                        <Link to="/colecao?cat=pulseiras" className="flex flex-col items-center bg-[#F7F1E8] rounded-xl overflow-hidden border border-[#D8C5A3]" >
+                            <img src={Pulseiras} alt="Pulseiras ORU" className="w-full object-cover aspect-video" />
 
-                        <div className="flex w-full items-center justify-between px-4 py-3">
-                            <p className="min-w-0 flex-1 text-center leading-tight text-[#2F1A13]">Pulseiras</p>
-                            <span className="text-[#A87400]">→</span>
-                        </div>
+                            <div className="flex w-full items-center justify-between px-4 py-3">
+                                <p className="min-w-0 flex-1 text-center leading-tight text-[#2F1A13]">Pulseiras</p>
+                                <span className="text-[#A87400]">→</span>
+                            </div>
 
-                      </Link>
+                        </Link>
                     </li>
 
                 </ul>
@@ -133,12 +180,15 @@ function Collection() {
                                 </label>
                                 <select
                                     id="categoria"
+                                    value={categoria}
+                                    onChange={(e) => setCategoria(e.target.value)}
                                     className="rounded-md border border-[#D8C5A3] bg-[#FFF9F0] px-3 py-2"
                                 >
-                                    <option value="todas">Todas</option>
+                                    <option value="todos">Todas</option>
                                     <option value="aneis">Anéis</option>
                                     <option value="brincos">Brincos</option>
                                     <option value="colares">Colares</option>
+                                    <option value="pulseiras">Pulseiras</option>
                                 </select>
                             </div>
 
@@ -194,166 +244,32 @@ function Collection() {
 
                             <ul className="mx-auto  max-w-5xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
 
-                                <li className="flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
-                                    <img src={ColarAurora} alt="Colar Aurora" className="w-full object-cover aspect-[7/5] " />
+                                {produtosFiltrados.map((produto) => (
 
-                                    <div className="flex flex-1 flex-col gap-2 p-3">
-                                        <p className="text-xs text-[#8A6A55]">Colares</p>
-                                        <h3 className="min-h-[3rem] font-medium text-[#8A651F]">Colar Aurora</h3>
-                                        <p className="font-semibold ">R$ 89,90</p>
-                                        <Favorite />
+                                    <li
+                                        key={produto.id}
+                                        className="flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
 
-                                        <Link
-                                            to="/produto/1"
-                                            className="mt-auto block w-full rounded-lg py-2 text-center text-[#8A651F] border border-[#A87400]"
-                                        >
-                                            Ver produto
-                                        </Link>
-                                    </div>
+                                        <img src={produto.image_url} alt={produto.name} className="w-full object-cover aspect-[7/5] " />
 
-                                </li>
+                                        <div className="flex flex-1 flex-col gap-2 p-3">
+                                            <p className="text-xs text-[#8A6A55]">{nomesCategoria[produto.category]}</p>
+                                            <h3 className="min-h-[3rem] font-medium text-[#8A651F]">{produto.name}</h3>
+                                            {/* Isso transforma 149.9 em R$ 149,90. */}
+                                            <p className="font-semibold ">{Number(produto.price).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
+                                            <Favorite />
 
+                                            <Link
+                                                to="/produto/1"
+                                                className="mt-auto block w-full rounded-lg py-2 text-center text-[#8A651F] border border-[#A87400]"
+                                            >
+                                                Ver produto
+                                            </Link>
+                                        </div>
 
+                                    </li>
 
-                                <li className="flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
-
-                                    <img src={BrincoDuna} alt="BrincoDuna" className="w-full object-cover aspect-[7/5]" />
-
-                                    <div className="flex flex-1 flex-col gap-2 p-3">
-                                        <p className="text-xs text-[#8A6A55]">Brincos</p>
-                                        <h3 className="min-h-[3rem] font-medium text-[#8A651F]">Brinco Duna</h3>
-                                        <p className="font-semibold">R$ 129,90</p>
-                                        <Favorite />
-
-                                        <Link
-                                            to="/produto/2"
-                                            className="mt-auto block w-full rounded-lg  py-2 text-center text-[#8A651F] border border-[#A87400]"
-                                        >
-                                            Ver produto
-                                        </Link>
-                                    </div>
-
-                                </li>
-
-                                <li className="flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
-
-                                    <img src={ColarPerola} alt="ColarPerola" className="w-full object-cover aspect-[7/5]" />
-
-                                    <div className="flex flex-1 flex-col gap-2 p-3">
-                                        <p className="text-xs text-[#8A6A55]">Colares</p>
-                                        <h3 className="min-h-[3rem] font-medium text-[#8A651F]">Colar Pérola</h3>
-                                        <p className="font-semibold">R$ 159,90</p>
-                                        <Favorite />
-
-                                        <Link
-                                            to="/produto/3"
-                                            className="mt-auto block w-full rounded-lg py-2 text-center text-[#8A651F] border border-[#A87400] "
-                                        >
-                                            Ver produto
-                                        </Link>
-                                    </div>
-
-                                </li>
-
-                                <li className=" flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
-
-                                    <img src={AnelOndas} alt="AnelOndas" className="w-full object-cover aspect-[7/5]" />
-
-                                    <div className="flex flex-1 flex-col gap-2 p-3">
-                                        <p className="text-xs text-[#8A6A55]">Anéis</p>
-                                        <h3 className="min-h-[3rem] font-medium text-[#8A651F]">Anel Ondas</h3>
-                                        <p className="font-semibold">R$ 179,90</p>
-                                        <Favorite />
-
-                                        <Link
-                                            to="/produto/1"
-                                            className="mt-auto block w-full rounded-lg  py-2 text-center text-[#8A651F] border border-[#A87400]"
-                                        >
-                                            Ver produto
-                                        </Link>
-                                    </div>
-
-                                </li>
-
-                                <li className=" flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
-
-                                    <img src={PulseiraEssencia} alt="PulseiraEssencia" className="w-full object-cover aspect-[7/5]" />
-
-                                    <div className="flex flex-1 flex-col gap-2 p-3">
-                                        <p className="text-xs text-[#8A6A55]">Pulseiras</p>
-                                        <h3 className="min-h-[3rem] font-medium text-[#8A651F]">Pulseira Esseñcia</h3>
-                                        <p className="font-semibold">R$ 139,90</p>
-                                        <Favorite />
-
-                                        <Link
-                                            to="/produto/1"
-                                            className="mt-auto block w-full rounded-lg  py-2 text-center text-[#8A651F] border border-[#A87400] "
-                                        >
-                                            Ver produto
-                                        </Link>
-                                    </div>
-
-                                </li>
-
-                                <li className="flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
-
-                                    <img src={AnelLuz} alt="AnelLuz" className="w-full object-cover aspect-[7/5]" />
-
-                                    <div className="flex flex-1 flex-col gap-2 p-3">
-                                        <p className="text-xs text-[#8A6A55]">Anéis</p>
-                                        <h3 className="min-h-[3rem] font-medium text-[#8A651F]">Anel Luz</h3>
-                                        <p className="font-semibold">R$ 129,90</p>
-                                        <Favorite />
-
-                                        <Link
-                                            to="/produto/2"
-                                            className=" mt-auto block w-full rounded-lg  py-2 text-center text-[#8A651F] border border-[#A87400]  "
-                                        >
-                                            Ver produto
-                                        </Link>
-                                    </div>
-
-                                </li>
-
-                                <li className="w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
-
-                                    <img src={ColarCoração} alt="ColarCoração" className="w-full object-cover aspect-[7/5]" />
-
-                                    <div className="flex flex-1 flex-col gap-2 p-3">
-                                        <p className="text-xs text-[#8A6A55]">Colares</p>
-                                        <h3 className="min-h-[3rem] font-medium text-[#8A651F]">Colar Coração</h3>
-                                        <p className="font-semibold">R$ 149,90</p>
-                                        <Favorite />
-
-                                        <Link
-                                            to="/produto/3"
-                                            className=" mt-auto block w-full rounded-lg  py-2 text-center text-[#8A651F] border border-[#A87400]"
-                                        >
-                                            Ver produto
-                                        </Link>
-                                    </div>
-
-                                </li>
-
-                                <li className="w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
-
-                                    <img src={BrincoGota} alt="BrincoGota" className="w-full object-cover aspect-[7/5]" />
-
-                                    <div className="flex flex-1 flex-col gap-2 p-3">
-                                        <p className="text-xs text-[#8A6A55]">Brincos</p>
-                                        <h3 className="min-h-[3rem] font-medium text-[#8A651F]">Brinco Gota</h3>
-                                        <p className="font-semibold">R$ 179,90</p>
-                                        <Favorite />
-
-                                        <Link
-                                            to="/produto/2"
-                                            className="mt-auto block w-full rounded-lg  py-2 text-center text-[#8A651F] border border-[#A87400] "
-                                        >
-                                            Ver produto
-                                        </Link>
-                                    </div>
-
-                                </li>
+                                ))}
 
                             </ul>
 
