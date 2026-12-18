@@ -248,7 +248,7 @@ function Collection() {
 
                                     <li
                                         key={produto.id}
-                                        className="flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
+                                        className="flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md relative">
 
                                         <img src={produto.image_url} alt={produto.name} className="w-full object-cover aspect-[7/5] " />
 
