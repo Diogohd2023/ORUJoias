@@ -253,7 +253,7 @@ function Collection() {
 
                                     <li
                                         key={produto.id}
-                                        className="flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md">
+                                        className="flex flex-col w-full border border-[#D8C5A3] rounded-xl overflow-hidden  text-center transition hover:-translate-y-1 hover:shadow-md relative">
 
                                         <img src={produto.image_url} alt={produto.name} className="w-full object-cover aspect-[7/5] " />
 
@@ -270,7 +270,7 @@ function Collection() {
                                             >
                                                 Ver produto
                                             </Link>
-                                            <button onClick={() => adicionarAoCarrinho(produto)}>
+                                            <button onClick={() => adicionarAoCarrinho(produto)} className="mt-3 w-full rounded-full bg-gradient-to-r from-[#8A651F] via-[#C99700] to-[#8A651F] py-2 text-sm font-medium text-white transition hover:brightness-95 cursor-pointer">
                                                 Adicionar ao carrinho
                                             </button>
                                         </div>

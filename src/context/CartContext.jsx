@@ -2,6 +2,8 @@
 import { createContext } from "react";
 //importando o hook useState para armazenar o estado do carrinho
 import { useState } from "react";
+import produtos from "../data/Products";
+import { Filter } from "lucide-react";
 
 //Variavel que cria o contexto do carrinho
 const CartContext = createContext() //Cria o "canal" do carrinho — um lugar compartilhado que qualquer componente pode acessar, sem passar props de pai pra filho.
@@ -14,7 +16,20 @@ function CartProvider({ children }) { // {children} é tudo que fica dentro do P
 
     const [cartAberto, setCartAberto] = useState(false);
 
-    console.log(cart);
+    function alterarQuantidade(id, delta) { // delta -> É o "quanto muda"
+        //  Botão + manda delta = 1
+        //  Botão - manda delta = -1
+
+        setCart(
+            cart.map((item) =>
+                item.id === id
+                    ? { ...item, quantidade: item.quantidade + delta }
+                    : item
+            )
+            .filter((item) => item.quantidade > 0)
+        );
+
+    }
 
     function adicionarAoCarrinho(produto) {
 
@@ -26,7 +41,6 @@ function CartProvider({ children }) { // {children} é tudo que fica dentro do P
 
             //setCart -> função que troca o estado do carrinho
             setCart(cart.map((item) =>   //map cria um novo array com a quantidade atualizada
-
 
                 item.id === produto.id
                     // Se já está no carrinho, só aumenta a quantidade
@@ -44,16 +58,25 @@ function CartProvider({ children }) { // {children} é tudo que fica dentro do P
 
     }
 
+    function removerItem(id) {
+
+        setCart(cart.filter((item) => (
+
+             item.id !== id 
+        )))
+        
+    }
+
     return (
 
         // Disponibiliza o carrinho (cart) e a função para alterá-lo (setCart) aos componentes filhos 
-        <CartContext.Provider value={{ cart, adicionarAoCarrinho, cartAberto, setCartAberto }}>
+        <CartContext.Provider value={{ cart, adicionarAoCarrinho, cartAberto, setCartAberto, alterarQuantidade, removerItem}}>
             {children}
         </CartContext.Provider>
     )
 
 }
 
-    export default CartContext
+export default CartContext;
 
-    export { CartProvider }
+export { CartProvider };

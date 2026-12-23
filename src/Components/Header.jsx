@@ -3,11 +3,13 @@ import { Search, Heart, ShoppingBag, Menu, X, User } from 'lucide-react';
 
 //useState -> Guarda um valor. Quando esse valor muda, a tela redesenha pra mostrar o novo.
 //useEffect -> Roda um código depois que a tela desenhou — e de novo quando algo que você listar no array final mudar. Array vazio = só na abertura.
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 
 import { Link } from 'react-router-dom';
 
 import { supabase } from '../lib/supabase';
+
+import CartContext from '../context/CartContext';
 
 const links = [
   { label: 'Início', href: '/' },
@@ -19,8 +21,6 @@ const links = [
 const acoes = [
   { label: 'Buscar', Icon: Search },
   { label: 'Favoritos', Icon: Heart },
-  { label: 'Sacola', Icon: ShoppingBag },
-
 ]
 
 function Header() {
@@ -30,20 +30,22 @@ function Header() {
 
   const [usuario, setUsuario] = useState(null);
 
-    useEffect(() => {
+  const { setCartAberto } = useContext(CartContext);
 
-      async function verificarSessao() {
+  useEffect(() => {
 
-        const { data } = await supabase.auth.getSession(); // getSession() pergunta ao Supabase: “tem alguém logado nesse navegador?”
-        setUsuario(data.session?.user ?? null) //A resposta vem em data.session — se tiver login, dentro dela tem o user; se não tiver, session é null.
-      }
+    async function verificarSessao() {
 
-      // O ?. significa “se existir, pega; se não, não quebra”. 
-      // O ?? null garante que o estado fica null quando não há ninguém.
+      const { data } = await supabase.auth.getSession(); // getSession() pergunta ao Supabase: “tem alguém logado nesse navegador?”
+      setUsuario(data.session?.user ?? null) //A resposta vem em data.session — se tiver login, dentro dela tem o user; se não tiver, session é null.
+    }
 
-      verificarSessao();
+    // O ?. significa “se existir, pega; se não, não quebra”. 
+    // O ?? null garante que o estado fica null quando não há ninguém.
 
-    }, []) //O array vazio no fim significa “roda uma vez, quando a tela abre”.
+    verificarSessao();
+
+  }, []) //O array vazio no fim significa “roda uma vez, quando a tela abre”.
 
 
   async function Sair() {
@@ -89,30 +91,37 @@ function Header() {
               <Icon className="size-6" />
             </a>
           ))}
+          <button
+            onClick={() => setCartAberto(true)}
+            aria-label="Sacola"
+            className="p-2 text-[#6B4634] transition-colors hover:text-[#A87400]"
+          >
+            <ShoppingBag className="size-6" />
+          </button>
 
           {/* Header para usuario logado e deslogado */}
           {usuario ? (
 
             <>
-            <div className='flex items-center gap-3 bg-[#2F1A13] border-[#E5D5B8] rounded-full px-3 py-1'>
-               
-              {/*h-7 w-7 + rounded-full = círculo*/}
-              {/*flex items-center justify-center = letra no centro*/}
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#A87400] text-sm font-medium text-white">
-                {(usuario.user_metadata.nome ?? usuario.email)[0].toUpperCase()} {/*[0] pega a primeira letra, toUpperCase() deixa maiúscula*/}
+              <div className='flex items-center gap-3 bg-[#2F1A13] border-[#E5D5B8] rounded-full px-3 py-1'>
+
+                {/*h-7 w-7 + rounded-full = círculo*/}
+                {/*flex items-center justify-center = letra no centro*/}
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#A87400] text-sm font-medium text-white">
+                  {(usuario.user_metadata.nome ?? usuario.email)[0].toUpperCase()} {/*[0] pega a primeira letra, toUpperCase() deixa maiúscula*/}
+                </div>
+
+                <p className="text-sm text-white">{usuario.user_metadata.nome ?? usuario.email} </p>
+
+                <span className="h-4 w-px bg-white/30"></span>
+
+                <button onClick={Sair} className='font-medium text-white transition hover:text-[#C99700]'>
+                  Sair
+                </button>
+
               </div>
 
-              <p className="text-sm text-white">{usuario.user_metadata.nome ?? usuario.email} </p>
-
-              <span className="h-4 w-px bg-white/30"></span>
-
-              <button onClick={Sair} className='font-medium text-white transition hover:text-[#C99700]'>
-                Sair
-              </button>
-
-            </div>
-
-          </>
+            </>
 
           ) : (
 
