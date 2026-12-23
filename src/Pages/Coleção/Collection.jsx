@@ -265,7 +265,7 @@ function Collection() {
                                             <Favorite />
 
                                             <Link
-                                                to="/produto/1"
+                                                to={`/produto/${produto.id}`}
                                                 className="mt-auto block w-full rounded-lg py-2 text-center text-[#8A651F] border border-[#A87400]"
                                             >
                                                 Ver produto

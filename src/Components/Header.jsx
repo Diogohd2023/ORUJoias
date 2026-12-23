@@ -57,13 +57,13 @@ function Header() {
 
   return (
     <>
-      <header className="flex items-center justify-between bg-[#F7F1E8] px-6 py-4 md:px-10">
+      <header className="flex items-center justify-between bg-[#F7F1E8] px-4 py-4 md:px-10">
         <div className="flex items-center gap-3">
           <a
             href="/"
             className="shrink-0 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A87400]"
           >
-            <img className="h-14 w-auto object-contain md:h-12" src={logo} alt="ORU" />
+            <img className="h-10 w-auto object-contain md:h-12" src={logo} alt="ORU" />
           </a>
         </div>
 
@@ -80,13 +80,13 @@ function Header() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
           {acoes.map(({ label, Icon }) => (
             <a
               key={label}
               href="#"
               aria-label={label}
-              className="p-2 text-[#6B4634] transition-colors hover:text-[#A87400]"
+              className="hidden p-2 text-[#6B4634] transition-colors hover:text-[#A87400] md:block"
             >
               <Icon className="size-6" />
             </a>
@@ -111,9 +111,9 @@ function Header() {
                   {(usuario.user_metadata.nome ?? usuario.email)[0].toUpperCase()} {/*[0] pega a primeira letra, toUpperCase() deixa maiúscula*/}
                 </div>
 
-                <p className="text-sm text-white">{usuario.user_metadata.nome ?? usuario.email} </p>
+                <p className=" hidden text-sm text-white sm:block">{usuario.user_metadata.nome ?? usuario.email} </p>
 
-                <span className="h-4 w-px bg-white/30"></span>
+                <span className="hidden h-4 w-px bg-white/30 sm:block"></span>
 
                 <button onClick={Sair} className='font-medium text-white transition hover:text-[#C99700]'>
                   Sair

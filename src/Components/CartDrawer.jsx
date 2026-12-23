@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import CartContext from "../context/CartContext";
 
 function CartDrawer() {
@@ -7,12 +7,24 @@ function CartDrawer() {
   const subtotal = cart.reduce((soma, item) => soma + Number(item.price) * item.quantidade, 0);
   const mensagem = cart.map((item) => `${item.quantidade} x ${item.name}`).join("\n");
 
+  useEffect(() => {
+
+    document.body.style.overflow = cartAberto ? "hidden" : "";
+
+    return () => {
+
+      document.body.style.overflow = "";
+
+    };
+
+  }, [cartAberto])
+
   return (
     <>
       {cartAberto && (
         <>
           <div className="fixed inset-0 z-40 bg-black/40" onClick={() => setCartAberto(false)} />
-          <aside className="fixed right-0 top-0 z-50 flex h-full w-[28rem] flex-col overflow-x-hidden bg-[#FFF9F0]">
+          <aside className="fixed right-0 top-0 z-50 flex h-full w-full max-w-[28rem] flex-col overflow-x-hidden bg-[#FFF9F0]">
             <div className="flex items-center justify-between border-b border-[#E5D5B8] px-6 pb-4 pt-6">
               <h2 className="font-serif text-3xl text-[#2F1A13]">Seu carrinho ({cart.length})</h2>
               <button className="size-6" onClick={() => setCartAberto(false)}>X</button>

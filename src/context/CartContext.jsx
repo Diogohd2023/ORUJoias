@@ -56,6 +56,8 @@ function CartProvider({ children }) { // {children} é tudo que fica dentro do P
             setCart([...cart, { ...produto, quantidade: 1 }]); //{ ...produto, quantidade: 1 } -> copia o produto e acrescenta o campo quantidade
         }
 
+        setCartAberto(true);
+
     }
 
     function removerItem(id) {
