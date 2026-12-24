@@ -25,6 +25,9 @@ import { FaChevronCircleRight, FaGem, FaStar, FaRing } from "react-icons/fa";
 
 import { supabase } from "../../lib/supabase";
 
+import { useContext } from "react";
+import CartContext from "../../context/CartContext";
+
 const nomesCategoria = {
     colares: "Colares",
     brincos: "Brincos",
@@ -33,6 +36,8 @@ const nomesCategoria = {
 };
 
 function Collection() {
+
+    const { adicionarAoCarrinho } = useContext(CartContext);
 
     //Estado de lista de produtos começando vazia
     const [produtos, setProdutos] = useState([]);
@@ -260,11 +265,14 @@ function Collection() {
                                             <Favorite />
 
                                             <Link
-                                                to="/produto/1"
+                                                to={`/produto/${produto.id}`}
                                                 className="mt-auto block w-full rounded-lg py-2 text-center text-[#8A651F] border border-[#A87400]"
                                             >
                                                 Ver produto
                                             </Link>
+                                            <button onClick={() => adicionarAoCarrinho(produto)} className="mt-3 w-full rounded-full bg-gradient-to-r from-[#8A651F] via-[#C99700] to-[#8A651F] py-2 text-sm font-medium text-white transition hover:brightness-95 cursor-pointer">
+                                                Adicionar ao carrinho
+                                            </button>
                                         </div>
 
                                     </li>

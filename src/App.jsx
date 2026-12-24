@@ -11,9 +11,10 @@ import Collection from "./Pages/Coleção/Collection";
 import About from "./Pages/Sobre/About";
 import Contact from "./Pages/Contato/Contact";
 
-import {CartProvider} from "./context/CartContext";
+import { CartProvider } from "./context/CartContext";
+import CartDrawer from "./Components/CartDrawer";
 
-import { BrowserRouter} from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import { Routes } from 'react-router-dom';
 import { Route } from 'react-router-dom';
 
@@ -23,32 +24,34 @@ function App() {
   return (
     <>
 
-<CartProvider >
+      <CartProvider >
 
-     <BrowserRouter>
-     
-     <Routes>
+        <BrowserRouter>
 
-    <Route path="/" element={<Home />} />
+        <CartDrawer></CartDrawer>
 
-    <Route path="/login" element={<Login />} />
+          <Routes>
 
-    <Route path="/cadastro" element={<Cadastro />} />
+            <Route path="/" element={<Home />} />
 
-    <Route path="/produto/:id" element={<Product />} />
+            <Route path="/login" element={<Login />} />
 
-    <Route path="/colecao" element={<Collection />} />
+            <Route path="/cadastro" element={<Cadastro />} />
 
-    <Route path="/sobre" element={<About />} />
+            <Route path="/produto/:id" element={<Product />} />
 
-    <Route path="/contato" element={<Contact />} />
+            <Route path="/colecao" element={<Collection />} />
 
-     </Routes>
-     
-     </BrowserRouter>
+            <Route path="/sobre" element={<About />} />
+
+            <Route path="/contato" element={<Contact />} />
+
+          </Routes>
+
+        </BrowserRouter>
 
 
-</CartProvider>
+      </CartProvider>
     </>
   )
 }
